@@ -78,7 +78,7 @@ section{padding:84px 0 24px}
 .hero h1{font-size:clamp(34px,6vw,70px);font-stretch:116%}
 .hero h1 em{font-style:normal;color:var(--y)}
 .pill{display:inline-flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute);margin-bottom:18px}
-.pill b{color:var(--g);font-weight:600}
+.pill b{color:var(--g);font-weight:600}.pill b.neg{color:var(--r)}
 .gauge{position:relative;cursor:pointer;justify-self:center;width:min(100%,340px)}
 .gauge svg{width:100%;display:block}
 .gauge .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
@@ -87,10 +87,10 @@ section{padding:84px 0 24px}
 .gauge .hint{position:absolute;left:0;right:0;bottom:-26px;text-align:center;color:var(--mute);font-size:13px}
 
 /* meses */
-.months{grid-template-columns:repeat(4,1fr);margin-top:34px}
+.months{grid-template-columns:repeat(3,1fr);margin-top:34px}
 .mc{position:relative;overflow:hidden}
 .mc .nm{color:var(--mute);font-size:14px}
-.mc .val{font:800 clamp(24px,3vw,32px) var(--disp);font-stretch:108%;margin:6px 0 2px}
+.mc .val{font:800 clamp(20px,2.3vw,28px) var(--disp);font-stretch:108%;margin:6px 0 2px}
 .mc .sm{font-size:13px;color:var(--mute)}
 .bar{height:8px;background:var(--panel2);border-radius:99px;margin-top:16px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--y);border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
@@ -120,7 +120,7 @@ section{padding:84px 0 24px}
 .chip[aria-pressed=true]{background:var(--y);color:#111;border-color:var(--y)}
 .kpis{grid-template-columns:repeat(5,1fr);margin-bottom:14px}
 .kpi .l{color:var(--mute);font-size:13px}
-.kpi .v{font:800 clamp(22px,2.6vw,30px) var(--disp);font-stretch:108%;margin-top:4px}
+.kpi .v{font:800 clamp(20px,2.2vw,28px) var(--disp);font-stretch:108%;margin-top:4px;white-space:nowrap}
 .kpi .d{font-size:13px;margin-top:2px}
 .up{color:var(--g)}.dn{color:var(--r)}.eq{color:var(--mute)}
 .two{grid-template-columns:1.6fr 1fr}
@@ -145,6 +145,12 @@ section{padding:84px 0 24px}
 .hrow .t i{display:block;height:100%;width:0;background:var(--y);border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
 .hrow.lo .t i{background:var(--r)}
 .hrow .n{text-align:right;font-weight:600}
+.chips.sm{margin:4px 0 14px;gap:6px;align-items:center}.chips.sm .lbl{font-size:13px;color:var(--mute);margin-right:4px}.chips.sm .chip{padding:5px 13px;font-size:13px}
+.bars.dense{gap:1px}.bars.dense .b i{border-radius:2px 2px 0 0}.bars.dense .b span{font-size:9px;overflow:visible;white-space:nowrap}
+.bars .b{cursor:pointer}.bars .b.dim i{opacity:.16}.bars .b.pin i{background:var(--b);border-color:var(--b)}
+.dayinfo{margin-top:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--mute);min-height:48px}
+.dayinfo b{color:var(--ink);font-weight:600}
+.hrow.pick{cursor:pointer}.hrow.sel span:first-child{color:var(--yd);font-weight:800}.hrow.sel .t{outline:2px solid var(--y)}
 .tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;white-space:nowrap}
 .tip.on{opacity:1;transform:none}
 
@@ -170,6 +176,7 @@ section{padding:84px 0 24px}
 footer{padding:56px 0 70px;color:var(--mute);font-size:14px;text-align:center}
 canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:90}
 
+@media(max-width:1100px){.months{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){
  .hero{grid-template-columns:1fr}
  .months{grid-template-columns:repeat(2,1fr)}
@@ -193,7 +200,7 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:90}
   <button class="skip" id="skip">Pular abertura</button>
   <div class="cv">
     <div class="brand">IRAN BIKES</div>
-    <div class="sub">Painel comercial · fechamento de setembro de 2026</div>
+    <div class="sub">Painel comercial · fechamento de novembro de 2026</div>
     <div class="wheel" aria-hidden="true">
       <svg viewBox="0 0 300 300">
         <circle cx="150" cy="150" r="138" fill="none" stroke="#25251d" stroke-width="12"/>
@@ -227,29 +234,29 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:90}
 
 <div class="hero">
   <div class="rv">
-    <div class="pill"><b id="heroDelta"></b> <span>sobre agosto</span></div>
-    <h1>Setembro rodou <em>mais por dia</em> do que qualquer mês do ano.</h1>
+    <div class="pill"><b id="heroDelta"></b> <span id="heroVs"></span></div>
+    <h1 id="heroH">Novembro</h1>
     <p class="lede" id="heroLede"></p>
   </div>
   <div class="rv">
-    <div class="gauge" id="gauge" tabindex="0" role="button" aria-label="Meta de setembro. Clique para comemorar">
+    <div class="gauge" id="gauge" tabindex="0" role="button" aria-label="Meta de novembro. Clique para comemorar">
       <svg viewBox="0 0 300 300">
         <circle cx="150" cy="150" r="128" fill="none" stroke="var(--panel2)" stroke-width="22"/>
         <circle id="gRing" cx="150" cy="150" r="128" fill="none" stroke="var(--y)" stroke-width="22" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="804.2" stroke-dashoffset="804.2"/>
         <g id="gTicks"></g>
       </svg>
-      <div class="mid"><div class="num"><span id="gPct">0</span>%</div><span>da meta de R$ 420 mil</span></div>
+      <div class="mid"><div class="num"><span id="gPct">0</span>%</div><span id="gMeta">da meta</span></div>
       <div class="hint">Toque no medidor</div>
     </div>
   </div>
 </div>
 
 <section id="ano">
-  <div class="rv"><div class="kick">Visão do ano</div><h2>Quatro meses, uma meta de R$ 420 mil.</h2>
-  <p class="lede">Faturamento lançado nas planilhas diárias (vendas novas + recebimentos). Junho fica de fora: não há planilhas diárias dele aqui.</p></div>
+  <div class="rv"><div class="kick">Visão do ano</div><h2>Cinco meses, cada um com a sua meta.</h2>
+  <p class="lede">Faturamento lançado nas planilhas diárias (vendas novas + recebimentos). Julho a outubro usam meta de R$ 420 mil; novembro, R$ 500 mil. Junho fica de fora: não há planilhas diárias dele aqui.</p></div>
   <div class="grid months" id="months"></div>
   <div class="card race rv" id="corrida">
-    <div class="hd"><div><h3>Corrida da meta</h3><div class="cap" style="color:var(--mute);font-size:13px">Cada bike corre até o percentual da meta que o mês entregou.</div></div>
+    <div class="hd"><div><h3>Corrida da meta</h3><div class="cap" style="color:var(--mute);font-size:13px">Cada bike corre até o percentual da meta do próprio mês.</div></div>
     <button class="play" id="play"><span id="playIc">▶</span><span id="playTx">Largar</span></button></div>
     <div id="lanes"></div>
     <div class="podium" id="podium"></div>
@@ -259,27 +266,29 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:90}
 <section id="mes">
   <div class="rv"><div class="kick">Mês a mês</div><h2>Onde o dinheiro entrou, dia a dia.</h2></div>
   <div class="chips" id="chips" role="group" aria-label="Escolher mês"></div>
+  <div class="chips sm" id="wdchips" role="group" aria-label="Filtrar por dia da semana"></div>
   <div class="grid kpis" id="kpis"></div>
   <div class="grid two">
     <div class="card chart">
-      <h3>Faturamento por dia</h3><div class="cap">A linha azul é o acumulado do mês; a tracejada é o ritmo necessário para a meta.</div>
+      <h3 id="barTitle">Faturamento por dia</h3><div class="cap" id="barCap"></div>
       <div class="bars" id="bars"><div class="accwrap"><svg id="accsvg" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="pace" id="pacePath"/><path class="acc" id="accPath" vector-effect="non-scaling-stroke"/></svg></div></div>
+      <div class="dayinfo" id="dayinfo" aria-live="polite"></div>
       <div class="legend"><span><i style="background:var(--y)"></i>Melhor dia</span><span id="lgSC" style="display:none"><i style="background:color-mix(in srgb,var(--y) 55%,var(--panel2))"></i>Semana do Cliente</span><span><i style="background:var(--b)"></i>Acumulado</span></div>
     </div>
     <div class="grid" style="align-content:start">
-      <div class="card chart"><h3>Média por dia da semana</h3><div class="cap">Segunda a sábado.</div><div id="wd"></div></div>
-      <div class="card chart"><h3>Quinzenas</h3><div class="cap">Dias 1 a 15 contra 16 em diante.</div><div id="qz"></div></div>
+      <div class="card chart"><h3>Média por dia da semana</h3><div class="cap" id="wdcap">Toque numa linha para filtrar o gráfico por esse dia.</div><div id="wd"></div></div>
+      <div class="card chart"><h3>Quinzenas</h3><div class="cap" id="qzcap">Dias 1 a 15 contra 16 em diante.</div><div id="qz"></div></div>
     </div>
   </div>
 </section>
 
 <section id="comparativo">
-  <div class="rv"><div class="kick">Comparativo</div><h2>O que mudou entre julho, agosto e setembro.</h2></div>
+  <div class="rv"><div class="kick">Comparativo</div><h2>O que mudou de julho a novembro.</h2></div>
   <div class="card scroll rv" style="margin-top:26px"><table class="tbl" id="tbl"></table></div>
 </section>
 
 <section id="leitura">
-  <div class="rv"><div class="kick">Leitura de setembro</div><h2>O que os números dizem.</h2></div>
+  <div class="rv"><div class="kick">Leitura de novembro</div><h2>O que os números dizem.</h2></div>
   <div class="grid read" style="margin-top:26px" id="read"></div>
   <p class="note rv" id="note"></p>
 </section>
@@ -289,16 +298,17 @@ canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:90}
 <footer>Iran Bikes · assessoria comercial · dados das planilhas diárias de caixa</footer>
 
 <script>
-const DATA={"07": {"mes": "07", "n": 27, "total": 272477, "media": 10092, "bikes": 98, "ticket": 1871, "attach": 8, "ofi_pct": 7.4, "ofi": 20219, "serv": 127, "ticket_serv": 159, "saidas": 30896, "rec": 47040, "q1": 123022, "q2": 149455, "wd": {"Seg": 13396, "Ter": 13117, "Qua": 9428, "Qui": 6379, "Sex": 9631, "Sáb": 9808}, "dias": [{"d": "01", "v": 4118, "w": 2}, {"d": "02", "v": 3119, "w": 3}, {"d": "03", "v": 4395, "w": 4}, {"d": "04", "v": 5257, "w": 5}, {"d": "06", "v": 10000, "w": 0}, {"d": "07", "v": 820, "w": 1}, {"d": "08", "v": 9843, "w": 2}, {"d": "09", "v": 9614, "w": 3}, {"d": "10", "v": 10326, "w": 4}, {"d": "11", "v": 21426, "w": 5}, {"d": "13", "v": 14217, "w": 0}, {"d": "14", "v": 27642, "w": 1}, {"d": "15", "v": 2245, "w": 2}, {"d": "16", "v": 3908, "w": 3}, {"d": "17", "v": 4778, "w": 4}, {"d": "18", "v": 7458, "w": 5}, {"d": "20", "v": 14419, "w": 0}, {"d": "21", "v": 9606, "w": 1}, {"d": "22", "v": 14280, "w": 2}, {"d": "23", "v": 4343, "w": 3}, {"d": "24", "v": 15300, "w": 4}, {"d": "25", "v": 5092, "w": 5}, {"d": "27", "v": 14949, "w": 0}, {"d": "28", "v": 14398, "w": 1}, {"d": "29", "v": 16654, "w": 2}, {"d": "30", "v": 10912, "w": 3}, {"d": "31", "v": 13358, "w": 4}], "cats": {"OFICINA": 20219, "BIKE": 183370, "ACESSORIO": 14541, "OUTROS": 7307}}, "08": {"mes": "08", "n": 25, "total": 225564, "media": 9023, "bikes": 80, "ticket": 1577, "attach": 6, "ofi_pct": 10.5, "ofi": 23599, "serv": 116, "ticket_serv": 203, "saidas": 30680, "rec": 48274, "q1": 109038, "q2": 116526, "wd": {"Seg": 7455, "Ter": 8286, "Qua": 6500, "Qui": 7648, "Sex": 11297, "Sáb": 12164}, "dias": [{"d": "01", "v": 7946, "w": 5}, {"d": "04", "v": 4052, "w": 1}, {"d": "05", "v": 4422, "w": 2}, {"d": "06", "v": 4308, "w": 3}, {"d": "07", "v": 12365, "w": 4}, {"d": "08", "v": 8762, "w": 5}, {"d": "10", "v": 7291, "w": 0}, {"d": "11", "v": 11950, "w": 1}, {"d": "12", "v": 9092, "w": 2}, {"d": "13", "v": 10935, "w": 3}, {"d": "14", "v": 7280, "w": 4}, {"d": "15", "v": 20635, "w": 5}, {"d": "17", "v": 4740, "w": 0}, {"d": "18", "v": 6934, "w": 1}, {"d": "19", "v": 4547, "w": 2}, {"d": "20", "v": 5875, "w": 3}, {"d": "21", "v": 11564, "w": 4}, {"d": "22", "v": 9157, "w": 5}, {"d": "24", "v": 6865, "w": 0}, {"d": "25", "v": 10206, "w": 1}, {"d": "26", "v": 7941, "w": 2}, {"d": "27", "v": 9473, "w": 3}, {"d": "28", "v": 13979, "w": 4}, {"d": "29", "v": 14321, "w": 5}, {"d": "31", "v": 10924, "w": 0}], "cats": {"OUTROS": 12800, "BIKE": 126187, "ACESSORIO": 14704, "OFICINA": 23599}}, "09": {"mes": "09", "n": 23, "total": 271397, "media": 11800, "bikes": 77, "ticket": 2292, "attach": 3, "ofi_pct": 15.1, "ofi": 40959, "serv": 136, "ticket_serv": 301, "saidas": 17465, "rec": 30066, "q1": 112789, "q2": 158608, "wd": {"Seg": 13495, "Ter": 8431, "Qua": 9364, "Qui": 5941, "Sex": 18517, "Sáb": 17142}, "dias": [{"d": "01", "v": 4861, "w": 1}, {"d": "02", "v": 18140, "w": 2}, {"d": "03", "v": 2734, "w": 3}, {"d": "05", "v": 4647, "w": 5}, {"d": "08", "v": 21243, "w": 1}, {"d": "09", "v": 10424, "w": 2}, {"d": "10", "v": 7398, "w": 3}, {"d": "11", "v": 11813, "w": 4}, {"d": "12", "v": 6040, "w": 5}, {"d": "14", "v": 15378, "w": 0}, {"d": "15", "v": 10111, "w": 1}, {"d": "16", "v": 8956, "w": 2}, {"d": "18", "v": 32722, "w": 4}, {"d": "19", "v": 34602, "w": 5}, {"d": "21", "v": 9286, "w": 0}, {"d": "22", "v": 3909, "w": 1}, {"d": "23", "v": 4037, "w": 2}, {"d": "24", "v": 7692, "w": 3}, {"d": "25", "v": 11015, "w": 4}, {"d": "26", "v": 23278, "w": 5}, {"d": "28", "v": 15820, "w": 0}, {"d": "29", "v": 2030, "w": 1}, {"d": "30", "v": 5260, "w": 2}], "cats": {"OFICINA": 40959, "OUTROS": 15086, "ACESSORIO": 8806, "BIKE": 176480}}};
-const META=420000, MAIO={total:238244,n:25,media:9530};
-const MN={'05':'Maio','07':'Julho','08':'Agosto','09':'Setembro'};
+const DATA={"07": {"mes": "07", "n": 27, "total": 272477, "media": 10092, "bikes": 98, "ticket": 1871, "attach": 8, "ofi_pct": 7.4, "ofi": 20219, "serv": 127, "ticket_serv": 159, "saidas": 30896, "rec": 47040, "q1": 123022, "q2": 149455, "wd": {"Seg": 13396, "Ter": 13117, "Qua": 9428, "Qui": 6379, "Sex": 9631, "Sáb": 9808}, "dias": [{"d": "01", "v": 4118, "w": 2}, {"d": "02", "v": 3119, "w": 3}, {"d": "03", "v": 4395, "w": 4}, {"d": "04", "v": 5257, "w": 5}, {"d": "06", "v": 10000, "w": 0}, {"d": "07", "v": 820, "w": 1}, {"d": "08", "v": 9843, "w": 2}, {"d": "09", "v": 9614, "w": 3}, {"d": "10", "v": 10326, "w": 4}, {"d": "11", "v": 21426, "w": 5}, {"d": "13", "v": 14217, "w": 0}, {"d": "14", "v": 27642, "w": 1}, {"d": "15", "v": 2245, "w": 2}, {"d": "16", "v": 3908, "w": 3}, {"d": "17", "v": 4778, "w": 4}, {"d": "18", "v": 7458, "w": 5}, {"d": "20", "v": 14419, "w": 0}, {"d": "21", "v": 9606, "w": 1}, {"d": "22", "v": 14280, "w": 2}, {"d": "23", "v": 4343, "w": 3}, {"d": "24", "v": 15300, "w": 4}, {"d": "25", "v": 5092, "w": 5}, {"d": "27", "v": 14949, "w": 0}, {"d": "28", "v": 14398, "w": 1}, {"d": "29", "v": 16654, "w": 2}, {"d": "30", "v": 10912, "w": 3}, {"d": "31", "v": 13358, "w": 4}], "cats": {"OFICINA": 20219, "BIKE": 183370, "ACESSORIO": 14541, "OUTROS": 7307}, "bigN": 2, "bigV": 21290, "bigTroca": 2}, "08": {"mes": "08", "n": 25, "total": 225564, "media": 9023, "bikes": 80, "ticket": 1577, "attach": 6, "ofi_pct": 10.5, "ofi": 23599, "serv": 116, "ticket_serv": 203, "saidas": 30680, "rec": 48274, "q1": 109038, "q2": 116526, "wd": {"Seg": 7455, "Ter": 8286, "Qua": 6500, "Qui": 7648, "Sex": 11297, "Sáb": 12164}, "dias": [{"d": "01", "v": 7946, "w": 5}, {"d": "04", "v": 4052, "w": 1}, {"d": "05", "v": 4422, "w": 2}, {"d": "06", "v": 4308, "w": 3}, {"d": "07", "v": 12365, "w": 4}, {"d": "08", "v": 8762, "w": 5}, {"d": "10", "v": 7291, "w": 0}, {"d": "11", "v": 11950, "w": 1}, {"d": "12", "v": 9092, "w": 2}, {"d": "13", "v": 10935, "w": 3}, {"d": "14", "v": 7280, "w": 4}, {"d": "15", "v": 20635, "w": 5}, {"d": "17", "v": 4740, "w": 0}, {"d": "18", "v": 6934, "w": 1}, {"d": "19", "v": 4547, "w": 2}, {"d": "20", "v": 5875, "w": 3}, {"d": "21", "v": 11564, "w": 4}, {"d": "22", "v": 9157, "w": 5}, {"d": "24", "v": 6865, "w": 0}, {"d": "25", "v": 10206, "w": 1}, {"d": "26", "v": 7941, "w": 2}, {"d": "27", "v": 9473, "w": 3}, {"d": "28", "v": 13979, "w": 4}, {"d": "29", "v": 14321, "w": 5}, {"d": "31", "v": 10924, "w": 0}], "cats": {"OUTROS": 12800, "BIKE": 126187, "ACESSORIO": 14704, "OFICINA": 23599}, "bigN": 0, "bigV": 0, "bigTroca": 0}, "09": {"mes": "09", "n": 23, "total": 271397, "media": 11800, "bikes": 78, "ticket": 2365, "attach": 3, "ofi_pct": 15.1, "ofi": 40959, "serv": 136, "ticket_serv": 301, "saidas": 17465, "rec": 30066, "q1": 112789, "q2": 158608, "wd": {"Seg": 13495, "Ter": 8431, "Qua": 9364, "Qui": 5941, "Sex": 18517, "Sáb": 17142}, "dias": [{"d": "01", "v": 4861, "w": 1}, {"d": "02", "v": 18140, "w": 2}, {"d": "03", "v": 2734, "w": 3}, {"d": "05", "v": 4647, "w": 5}, {"d": "08", "v": 21243, "w": 1}, {"d": "09", "v": 10424, "w": 2}, {"d": "10", "v": 7398, "w": 3}, {"d": "11", "v": 11813, "w": 4}, {"d": "12", "v": 6040, "w": 5}, {"d": "14", "v": 15378, "w": 0}, {"d": "15", "v": 10111, "w": 1}, {"d": "16", "v": 8956, "w": 2}, {"d": "18", "v": 32722, "w": 4}, {"d": "19", "v": 34602, "w": 5}, {"d": "21", "v": 9286, "w": 0}, {"d": "22", "v": 3909, "w": 1}, {"d": "23", "v": 4037, "w": 2}, {"d": "24", "v": 7692, "w": 3}, {"d": "25", "v": 11015, "w": 4}, {"d": "26", "v": 23278, "w": 5}, {"d": "28", "v": 15820, "w": 0}, {"d": "29", "v": 2030, "w": 1}, {"d": "30", "v": 5260, "w": 2}], "cats": {"OFICINA": 40959, "OUTROS": 7086, "ACESSORIO": 8806, "BIKE": 184480}, "bigN": 6, "bigV": 69440, "bigTroca": 4}, "10": {"mes": "10", "n": 28, "total": 337958, "media": 12070, "bikes": 119, "ticket": 2160, "attach": 2, "ofi_pct": 7.5, "ofi": 25237, "serv": 130, "ticket_serv": 194, "saidas": 14415, "rec": 35313, "q1": 214894, "q2": 123064, "wd": {"Seg": 11670, "Ter": 8582, "Qua": 5173, "Qui": 13327, "Sex": 19435, "Sáb": 13259}, "dias": [{"d": "01", "v": 24534, "w": 3}, {"d": "02", "v": 7502, "w": 4}, {"d": "03", "v": 33835, "w": 5}, {"d": "05", "v": 11060, "w": 0}, {"d": "06", "v": 13385, "w": 1}, {"d": "07", "v": 4343, "w": 2}, {"d": "08", "v": 11348, "w": 3}, {"d": "09", "v": 46935, "w": 4}, {"d": "10", "v": 11651, "w": 5}, {"d": "11", "v": 6155, "w": 6}, {"d": "12", "v": 16584, "w": 0}, {"d": "13", "v": 2905, "w": 1}, {"d": "14", "v": 4747, "w": 2}, {"d": "15", "v": 19910, "w": 3}, {"d": "16", "v": 24022, "w": 4}, {"d": "17", "v": 5443, "w": 5}, {"d": "19", "v": 7944, "w": 0}, {"d": "20", "v": 10610, "w": 1}, {"d": "21", "v": 6280, "w": 2}, {"d": "22", "v": 2511, "w": 3}, {"d": "23", "v": 9834, "w": 4}, {"d": "24", "v": 5142, "w": 5}, {"d": "26", "v": 11091, "w": 0}, {"d": "27", "v": 7426, "w": 1}, {"d": "28", "v": 5323, "w": 2}, {"d": "29", "v": 8334, "w": 3}, {"d": "30", "v": 8880, "w": 4}, {"d": "31", "v": 10224, "w": 5}], "cats": {"BIKE": 257042, "ACESSORIO": 10069, "OUTROS": 10297, "OFICINA": 25237}, "bigN": 7, "bigV": 112679, "bigTroca": 3}, "11": {"mes": "11", "n": 24, "total": 267155, "media": 11131, "bikes": 83, "ticket": 2045, "attach": 1, "ofi_pct": 9.8, "ofi": 26067, "serv": 133, "ticket_serv": 196, "saidas": 12641, "rec": 49859, "q1": 111191, "q2": 155964, "wd": {"Seg": 10483, "Ter": 10731, "Qua": 6262, "Qui": 10827, "Sex": 14572, "Sáb": 13913}, "dias": [{"d": "03", "v": 9817, "w": 1}, {"d": "04", "v": 1790, "w": 2}, {"d": "05", "v": 11812, "w": 3}, {"d": "06", "v": 24616, "w": 4}, {"d": "07", "v": 4356, "w": 5}, {"d": "09", "v": 4571, "w": 0}, {"d": "10", "v": 17547, "w": 1}, {"d": "11", "v": 1483, "w": 2}, {"d": "12", "v": 6954, "w": 3}, {"d": "13", "v": 10537, "w": 4}, {"d": "14", "v": 17708, "w": 5}, {"d": "16", "v": 8311, "w": 0}, {"d": "17", "v": 11815, "w": 1}, {"d": "18", "v": 9387, "w": 2}, {"d": "19", "v": 9570, "w": 3}, {"d": "20", "v": 5344, "w": 4}, {"d": "21", "v": 15236, "w": 5}, {"d": "23", "v": 13780, "w": 0}, {"d": "24", "v": 3745, "w": 1}, {"d": "25", "v": 12390, "w": 2}, {"d": "26", "v": 14971, "w": 3}, {"d": "27", "v": 17793, "w": 4}, {"d": "28", "v": 18351, "w": 5}, {"d": "30", "v": 15271, "w": 0}], "cats": {"OFICINA": 26067, "BIKE": 169754, "ACESSORIO": 11105, "OUTROS": 10369}, "bigN": 2, "bigV": 20700, "bigTroca": 1}};
+const MET={'05':420000,'07':420000,'08':420000,'09':420000,'10':420000,'11':500000}, MAIO={total:238244,n:25,media:9530};
+const META=MET['11'], ORD=['07','08','09','10','11'];
+const MN={'05':'Maio','07':'Julho','08':'Agosto','09':'Setembro','10':'Outubro','11':'Novembro','ano':'Ano todo'};
 const R=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
 const K=v=>Math.round(v).toLocaleString('pt-BR');
 const pct=(a,b)=>((a/b-1)*100);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ease=t=>1-Math.pow(1-t,4);
-const S=DATA['09'],A=DATA['08'],J=DATA['07'];
+const N=DATA['11'],O=DATA['10'],S=DATA['09'],A=DATA['08'],J=DATA['07'];
 const WDN=['Seg','Ter','Qua','Qui','Sex','Sáb'];
 
 /* ---------- tema ---------- */
@@ -311,17 +321,17 @@ for(let i=0;i<24;i++){const a=i*15;h+=`<line x1="150" y1="150" x2="150" y2="14" 
 sp.innerHTML=h;
 const road=$('.road');for(let i=0;i<7;i++){const e=document.createElement('i');e.style.bottom=(8+i*9)+'%';e.style.animationDelay=(-i*.37)+'s';e.style.animationDuration=(1.1+i*.22)+'s';e.style.opacity=(.25+i*.1);e.style.width=(50+i*18)+'px';road.appendChild(e)}
 let cvDone=false,cvRaf=0;
-const sPct=S.total/META;
+const sPct=N.total/META;
 function runCover(){
   cvDone=false;$('#cover').classList.remove('out');document.body.classList.add('lock');
   $('#cvTag').classList.remove('on');$('#enter').classList.remove('on');
-  $('#cvTag').innerHTML=`<b>${Math.round(sPct*100)}% da meta</b> e a melhor média diária do ano: ${R(S.media)} por dia aberto.`;
+  $('#cvTag').innerHTML=`<b>${Math.round(sPct*100)}% da meta</b> de R$ 500 mil, com ${R(N.media)} por dia aberto e uma segunda quinzena mais forte que a primeira.`;
   const ring=$('#cvRing'),num=$('#cvNum'),dur=reduce?1:2600,t0=performance.now()+700;
   let rot=0,last=performance.now();
   cancelAnimationFrame(cvRaf);
   const tick=now=>{
     const p=Math.min(1,Math.max(0,(now-t0)/dur)),e=ease(p);
-    num.textContent=K(S.total*e);
+    num.textContent=K(N.total*e);
     ring.setAttribute('stroke-dashoffset',867*(1-sPct*e));
     const dt=(now-last)/1000;last=now;
     rot+=(1-e)*540*dt+8*dt;
@@ -342,13 +352,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCover()});
 $('#replay').onclick=()=>{scrollTo({top:0});runCover()};
 
 /* ---------- hero ---------- */
-const d89=pct(S.total,A.total);
-$('#heroDelta').textContent='+'+d89.toFixed(0)+'%';
-$('#heroLede').innerHTML=`${R(S.total)} em ${S.n} dias de planilha, média de ${R(S.media)} por dia (julho: ${R(J.media)}; agosto: ${R(A.media)}). Sexta e sábado puxaram o mês, e a Semana do Cliente concentrou boa parte do resultado.`;
+const dm=pct(N.total,O.total);
+$('#heroDelta').textContent=(dm>0?'+':'−')+Math.abs(dm).toFixed(0)+'%';
+if(dm<0)$('#heroDelta').classList.add('neg');
+$('#heroVs').textContent='no faturamento sobre outubro';
+$('#gMeta').textContent='da meta de R$ '+(META/1000)+' mil';
+const n1=N.dias.filter(d=>+d.d<=15).length,n2=N.n-n1,fim=N.dias.filter(d=>+d.d>=26);
+const fimV=fim.reduce((a,d)=>a+d.v,0);
+$('#heroH').innerHTML=`Novembro fechou com <em>${Math.round(sPct*100)}% da meta</em> e fôlego no fim do mês.`;
+$('#heroLede').innerHTML=`${R(N.total)} em ${N.n} dias de planilha, média de ${R(N.media)} por dia. A segunda quinzena rendeu ${R(N.q2)} (${R(N.q2/n2)} por dia) contra ${R(N.q1)} da primeira (${R(N.q1/n1)} por dia), e os ${fim.length} dias abertos de 26 a 30 fizeram ${R(fimV)}.`;
 (function ticks(){let t='';for(let i=0;i<40;i++){const a=i*9;t+=`<line x1="150" y1="14" x2="150" y2="${i%5?20:26}" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1.5" transform="rotate(${a} 150 150)"/>`}$('#gTicks').innerHTML=t})();
 function heroIn(){
   const g=$('#gRing'),p=$('#gPct');const t0=performance.now(),dur=reduce?1:1800;
-  const f=now=>{const x=Math.min(1,(now-t0)/dur),e=ease(x);g.setAttribute('stroke-dashoffset',804.2*(1-sPct*e));p.textContent=Math.round(sPct*100*e);if(x<1)requestAnimationFrame(f)};
+  const f=now=>{const x=Math.min(1,(now-t0)/dur),e=ease(x);g.setAttribute('stroke-dashoffset',804.2*(1-Math.min(sPct,1)*e));p.textContent=Math.round(sPct*100*e);if(x<1)requestAnimationFrame(f)};
   requestAnimationFrame(f);
 }
 
@@ -373,19 +389,19 @@ const boom=()=>{const r=gauge.getBoundingClientRect();confetti(r.left+r.width/2,
 gauge.onclick=boom;gauge.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();boom()}};
 
 /* ---------- meses ---------- */
-const ALL=[['05',MAIO],['07',J],['08',A],['09',S]];
+const ALL=[['05',MAIO],['07',J],['08',A],['09',S],['10',O],['11',N]];
 const mEl=$('#months');
 mEl.innerHTML=ALL.map(([k,m])=>{
-  const p=m.total/META*100,best=k==='09';
+  const p=m.total/MET[k]*100,best=k==='11';
   return `<div class="card mc rv ${best?'best':''}">${best?'<span class="flag">Mais recente</span>':''}
   <div class="nm">${MN[k]}</div><div class="val" data-count="${m.total}">R$ 0</div>
   <div class="sm">${m.n} dias · ${R(m.media)}/dia</div>
-  <div class="bar"><i data-w="${p}"></i></div><div class="sm" style="margin-top:8px">${p.toFixed(0)}% da meta</div></div>`}).join('');
+  <div class="bar"><i data-w="${p}"></i></div><div class="sm" style="margin-top:8px">${p.toFixed(0)}% da meta de R$ ${MET[k]/1000} mil</div></div>`}).join('');
 
 /* corrida */
 const lanes=$('#lanes');
 const BIKE=`<svg viewBox="0 0 32 32"><g class="w"><circle cx="8" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="8" y1="16" x2="8" y2="28" stroke="currentColor" stroke-width="1"/><line x1="2" y1="22" x2="14" y2="22" stroke="currentColor" stroke-width="1"/></g><g class="w"><circle cx="25" cy="22" r="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="25" y1="16" x2="25" y2="28" stroke="currentColor" stroke-width="1"/><line x1="19" y1="22" x2="31" y2="22" stroke="currentColor" stroke-width="1"/></g><path d="M8 22 L14 11 L22 11 L25 22 M14 11 L17 22 L8 22 M22 11 L20 7 L24 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-lanes.innerHTML=ALL.map(([k,m])=>`<div class="lane" data-p="${m.total/META}"><div class="lb">${MN[k]}</div><div class="track"><div class="fin"></div><div class="runner" style="color:var(--${k==='09'?'y':'mute'})">${BIKE}</div></div><div class="pc num">0%</div></div>`).join('');
+lanes.innerHTML=ALL.map(([k,m])=>`<div class="lane" data-p="${m.total/MET[k]}"><div class="lb">${MN[k]}</div><div class="track"><div class="fin"></div><div class="runner" style="color:var(--${k==='11'?'y':'mute'})">${BIKE}</div></div><div class="pc num">0%</div></div>`).join('');
 let racing=false;
 function race(){
   if(racing)return;racing=true;$('#playTx').textContent='Correndo';$('#playIc').textContent='●';$('#podium').textContent='';
@@ -403,8 +419,9 @@ function race(){
     else{
       racing=false;$('#playTx').textContent='Largar de novo';$('#playIc').textContent='↺';
       const best=[...L].sort((a,b)=>b.dataset.p-a.dataset.p);best[0].classList.add('win');
+      const tot=ALL.map(([k,m])=>[MN[k],m.total]).sort((a,b)=>b[1]-a[1]);
       const order=ALL.map(([k,m])=>[MN[k],m.media]).sort((a,b)=>b[1]-a[1]);
-      $('#podium').innerHTML=`Maior total: <b>${best[0].querySelector('.lb').textContent}</b>. Na média por dia, <b>${order[0][0]}</b> lidera com ${R(order[0][1])}.`;
+      $('#podium').innerHTML=`Maior total: <b>${tot[0][0]}</b>, com ${R(tot[0][1])}. Na média por dia, <b>${order[0][0]}</b> lidera com ${R(order[0][1])}. Maior fatia da meta: <b>${best[0].querySelector('.lb').textContent}</b>.`;
     }
   };
   requestAnimationFrame(f);
@@ -413,72 +430,114 @@ $('#play').onclick=race;
 (function(){const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(race,500)}})},{threshold:.5});o.observe($('#corrida'))})();
 
 /* ---------- mês: detalhe ---------- */
-let cur='09';
+let cur='11',wdSel=null,pinned=null;
 const chipEl=$('#chips');
-chipEl.innerHTML=['07','08','09'].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${MN[k]}</button>`).join('');
-chipEl.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===cur));renderMes()};
+chipEl.innerHTML=[...ORD,'ano'].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${MN[k]}</button>`).join('');
+chipEl.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.k;pinned=null;$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===cur));renderMes()};
+const wdEl=$('#wdchips');
+wdEl.innerHTML='<span class="lbl">Dia da semana</span>'+[['','Todos'],...WDN.map((n,i)=>[i,n])].map(([v,n])=>`<button class="chip" data-w="${v}" aria-pressed="${v===''}">${n}</button>`).join('');
+function setWd(v){wdSel=v===''||v==null?null:+v;pinned=null;$$('#wdchips .chip').forEach(c=>c.setAttribute('aria-pressed',(c.dataset.w===''?null:+c.dataset.w)===wdSel));renderMes(true)}
+wdEl.onclick=e=>{const b=e.target.closest('.chip');if(b)setWd(b.dataset.w)};
 function dlt(a,b,inv){if(b==null)return '';const p=pct(a,b);const c=Math.abs(p)<1?'eq':((p>0)!==!!inv?'up':'dn');return `<span class="${c}">${p>0?'▲':'▼'} ${Math.abs(p).toFixed(0)}% vs mês anterior</span>`}
-function renderMes(){
-  const m=DATA[cur],prev=cur==='09'?A:cur==='08'?J:null;
+function agg(){
+  const ms=ORD.map(k=>DATA[k]),sum=f=>ms.reduce((a,m)=>a+f(m),0);
+  const total=sum(m=>m.total),n=sum(m=>m.n),bikes=sum(m=>m.bikes),ofi=sum(m=>m.ofi),serv=sum(m=>m.serv);
+  return {total,n,media:Math.round(total/n),bikes,ticket:Math.round(sum(m=>m.cats.BIKE)/bikes),ofi,serv,ticket_serv:Math.round(ofi/serv),
+   rec:sum(m=>m.rec),saidas:sum(m=>m.saidas),q1:sum(m=>m.q1),q2:sum(m=>m.q2),
+   dias:ORD.flatMap((k,i)=>DATA[k].dias.map(d=>({...d,mk:k})))};
+}
+function renderMes(keep){
+  const ano=cur==='ano';
+  const m=ano?agg():DATA[cur],pi=ORD.indexOf(cur),prev=!ano&&pi>0?DATA[ORD[pi-1]]:null;
+  const META=ano?ORD.reduce((a,k)=>a+MET[k],0):MET[cur];
+  const mon=d=>ano?d.mk:cur, lab=d=>`${d.d}/${mon(d)}`;
   const ofiPct=m.ofi/(m.total-m.rec)*100;
-  const items=[['Faturamento',R(m.total),prev?dlt(m.total,prev.total):'<span class="eq">primeiro mês da série</span>'],
+  const items=[['Faturamento',R(m.total),ano?`<span class="eq">${(m.total/META*100).toFixed(0)}% da soma das metas</span>`:prev?dlt(m.total,prev.total):'<span class="eq">primeiro mês da série</span>'],
     ['Média por dia',R(m.media),prev?dlt(m.media,prev.media):`<span class="eq">${m.n} dias abertos</span>`],
-    ['Bikes vendidas',m.bikes+' un.',prev?dlt(m.bikes,prev.bikes):''],
+    ['Bikes vendidas',m.bikes+' un.',prev?dlt(m.bikes,prev.bikes):`<span class="eq">${(m.bikes/m.n).toFixed(1).replace('.',',')} por dia</span>`],
     ['Ticket da bike',R(m.ticket),prev?dlt(m.ticket,prev.ticket):''],
     ['Oficina',ofiPct.toFixed(1).replace('.',',')+'%',`<span class="eq">${m.serv} serviços · ${R(m.ticket_serv)} cada</span>`]];
   $('#kpis').innerHTML=items.map(i=>`<div class="card kpi"><div class="l">${i[0]}</div><div class="v">${i[1]}</div><div class="d">${i[2]}</div></div>`).join('');
+  $('#barTitle').textContent=ano?'Faturamento por dia, de julho a novembro':'Faturamento por dia';
+  $('#barCap').innerHTML=`A linha azul é o acumulado; a tracejada, o ritmo para a meta de <b>${R(META)}</b> (${(m.total/META*100).toFixed(0)}% entregue). Toque numa barra para ver o dia.`;
   // barras
-  const mx=Math.max(...m.dias.map(d=>d.v)),best=m.dias.find(d=>d.v===mx).d;
+  const mx=Math.max(...m.dias.map(d=>d.v)),best=m.dias.findIndex(d=>d.v===mx);
   const sc=cur==='09'?['14','15','16','17','18','19']:[];
   $('#lgSC').style.display=sc.length?'':'none';
   const b=$('#bars'),svg=b.querySelector('.accwrap');
-  b.innerHTML='';b.appendChild(svg);
-  m.dias.forEach(d=>{const el=document.createElement('div');el.className='b'+(d.d===best?' hi':sc.includes(d.d)?' sc':'');
-    el.innerHTML=`<i data-h="${d.v/mx*100}"></i><span>${d.d}</span>`;
-    el.onmousemove=e=>tip(e,`${d.d}/${cur} · ${WDN[d.w]||'Dom'} · ${R(d.v)}`);el.onmouseleave=()=>tip(null);b.insertBefore(el,svg);});
+  b.innerHTML='';b.appendChild(svg);b.classList.toggle('dense',ano);
+  m.dias.forEach((d,ix)=>{const el=document.createElement('div');
+    el.className='b'+(ix===best?' hi':sc.includes(d.d)?' sc':'')+(wdSel!=null&&d.w!==wdSel?' dim':'')+(pinned===ix?' pin':'');
+    const lb=ano?(d.d==='01'||ix===0||(m.dias[ix-1].mk!==d.mk)?MN[d.mk].slice(0,3):''):d.d;
+    el.innerHTML=`<i data-h="${d.v/mx*100}"></i><span>${lb}</span>`;
+    el.onmousemove=e=>tip(e,`${lab(d)} · ${WDN[d.w]||'Dom'} · ${R(d.v)}`);el.onmouseleave=()=>tip(null);
+    el.onclick=()=>{pinned=pinned===ix?null:ix;$$('#bars .b').forEach((x,k)=>x.classList.toggle('pin',k===pinned));info()};
+    b.insertBefore(el,svg);});
   // acumulado
   let a=0;const pts=m.dias.map((d,i)=>{a+=d.v;return [(i+.5)/m.dias.length*100,a]});
-  const top=Math.max(a,META*m.n/26)*1.02;
+  const top=Math.max(a,META)*1.02;
   const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+(100-p[1]/top*100).toFixed(2)).join(' ');
   const ap=$('#accPath');ap.setAttribute('d',path);
-  const L=ap.getTotalLength?ap.getTotalLength():1000;ap.style.transition='none';ap.style.strokeDasharray=L;ap.style.strokeDashoffset=L;
-  const pp=$('#pacePath');pp.setAttribute('d',`M0 100 L100 ${(100-META*(m.n/26)/top*100).toFixed(2)}`);pp.setAttribute('vector-effect','non-scaling-stroke');
+  const svgEl=$('#accsvg'),W=svgEl.clientWidth||600,H=svgEl.clientHeight||200;
+  let L=0;pts.forEach((p,i)=>{if(i){const dx=(p[0]-pts[i-1][0])*W/100,dy=(p[1]-pts[i-1][1])/top*H;L+=Math.hypot(dx,dy)}});L=Math.ceil(L)+4;
+  ap.style.transition='none';ap.style.strokeDasharray=L;ap.style.strokeDashoffset=L;
+  const pp=$('#pacePath');pp.setAttribute('d',`M0 100 L100 ${(100-META/top*100).toFixed(2)}`);pp.setAttribute('vector-effect','non-scaling-stroke');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    $$('#bars .b i').forEach((e,i)=>{e.style.transitionDelay=(reduce?0:i*28)+'ms';e.style.height=e.dataset.h+'%'});
-    ap.style.transition='stroke-dashoffset 1.8s .5s cubic-bezier(.4,0,.2,1)';ap.style.strokeDashoffset=0;
+    $$('#bars .b i').forEach((e,i)=>{e.style.transitionDelay=(reduce||keep?0:Math.min(i*28,900))+'ms';e.style.height=e.dataset.h+'%'});
+    ap.style.transition=keep?'none':'stroke-dashoffset 1.8s .5s cubic-bezier(.4,0,.2,1)';ap.style.strokeDashoffset=0;
   }));
-  // dia da semana
-  const wmax=Math.max(...Object.values(m.wd)),wmin=Math.min(...Object.values(m.wd));
-  $('#wd').innerHTML=WDN.map(k=>m.wd[k]!=null?`<div class="hrow ${m.wd[k]===wmin?'lo':''}"><span>${k}</span><div class="t"><i data-w="${m.wd[k]/wmax*100}"></i></div><span class="n">${R(m.wd[k])}</span></div>`:'').join('');
+  // detalhe do dia / do filtro
+  function info(){
+    const el=$('#dayinfo');
+    if(pinned!=null){const d=m.dias[pinned],rk=[...m.dias].sort((x,y)=>y.v-x.v).findIndex(x=>x===d)+1;
+      el.innerHTML=`<b>${lab(d)} · ${WDN[d.w]||'Dom'}</b>: ${R(d.v)}, ${(d.v/m.media).toFixed(1).replace('.',',')}x a média por dia do período (${R(m.media)}). ${rk}º maior dia entre ${m.dias.length}.`;return}
+    if(wdSel!=null){const ds=m.dias.filter(d=>d.w===wdSel);
+      if(!ds.length){el.textContent='Sem dias com planilha nesse dia da semana.';return}
+      const s=ds.reduce((x,d)=>x+d.v,0),bd=ds.reduce((x,d)=>d.v>x.v?d:x,ds[0]);
+      el.innerHTML=`<b>${WDN[wdSel]}</b>: ${ds.length} dias, ${R(s)} no total, média de <b>${R(s/ds.length)}</b> (${pct(s/ds.length,m.media)>=0?'+':'−'}${Math.abs(pct(s/ds.length,m.media)).toFixed(0)}% sobre a média geral). Melhor: ${lab(bd)}, ${R(bd.v)}.`;return}
+    el.textContent='Toque numa barra para ver o dia, ou escolha um dia da semana acima para destacá-lo.';
+  }
+  info();
+  // dia da semana (calculado dos dias)
+  const wd={};WDN.forEach((k,i)=>{const ds=m.dias.filter(d=>d.w===i);if(ds.length)wd[k]=ds.reduce((x,d)=>x+d.v,0)/ds.length});
+  const wmax=Math.max(...Object.values(wd)),wmin=Math.min(...Object.values(wd));
+  $('#wd').innerHTML=WDN.map((k,i)=>wd[k]!=null?`<div class="hrow pick ${wd[k]===wmin?'lo':''} ${wdSel===i?'sel':''}" data-i="${i}" role="button" tabindex="0"><span>${k}</span><div class="t"><i data-w="${wd[k]/wmax*100}"></i></div><span class="n">${R(wd[k])}</span></div>`:'').join('');
+  $$('#wd .pick').forEach(r=>{r.onclick=()=>setWd(wdSel===+r.dataset.i?'':r.dataset.i);r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click()}}});
   const qm=Math.max(m.q1,m.q2);
   $('#qz').innerHTML=[['1–15',m.q1],['16–31',m.q2]].map(q=>`<div class="hrow"><span style="width:42px">${q[0]}</span><div class="t"><i data-w="${q[1]/qm*100}"></i></div><span class="n">${R(q[1])}</span></div>`).join('');
+  const d1=m.dias.filter(d=>+d.d<=15).length,d2=m.n-d1;
+  $('#qzcap').textContent=`Média por dia: dias 1 a 15, ${R(m.q1/d1)}; dia 16 em diante, ${R(m.q2/d2)}.`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#wd i,#qz i').forEach(e=>e.style.width=e.dataset.w+'%')));
 }
 function tip(e,t){const T=$('#tip');if(!e){T.classList.remove('on');return}T.textContent=t;T.style.left=Math.min(e.clientX+14,innerWidth-T.offsetWidth-8)+'px';T.style.top=(e.clientY-38)+'px';T.classList.add('on')}
 
 /* ---------- comparativo ---------- */
 (function(){
-  const rows=[['Faturamento',m=>R(m.total)],['Dias com planilha',m=>m.n],['Média por dia',m=>R(m.media)],['Bikes vendidas',m=>m.bikes],['Ticket da bike',m=>R(m.ticket)],
+  const K5=ORD.map(k=>DATA[k]);
+  const rows=[['Faturamento',(m,k)=>R(m.total)],['Meta do mês',(m,k)=>R(MET[k])],['% da meta',(m,k)=>(m.total/MET[k]*100).toFixed(0)+'%'],['Dias com planilha',m=>m.n],['Média por dia',m=>R(m.media)],['Bikes vendidas',m=>m.bikes],['Ticket da bike',m=>R(m.ticket)],
    ['Bikes com acessório citado',m=>m.attach+'%'],['Oficina (% das vendas novas)',m=>(m.ofi/(m.total-m.rec)*100).toFixed(1).replace('.',',')+'%'],['Serviços na oficina',m=>m.serv],['Ticket do serviço',m=>R(m.ticket_serv)],['Recebimentos de parcelas',m=>R(m.rec)],['Saídas do caixa',m=>R(m.saidas)]];
-  $('#tbl').innerHTML=`<thead><tr><th></th><th>Julho</th><th>Agosto</th><th class="sep">Setembro</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1](J)}</td><td>${r[1](A)}</td><td class="sep"><b>${r[1](S)}</b></td></tr>`).join('')+'</tbody>';
+  $('#tbl').innerHTML=`<thead><tr><th></th>${ORD.map((k,i)=>`<th class="${i===4?'sep':''}">${MN[k]}</th>`).join('')}</tr></thead><tbody>`+rows.map(r=>`<tr><td>${r[0]}</td>${ORD.map((k,i)=>`<td class="${i===4?'sep':''}">${i===4?'<b>'+r[1](DATA[k],k)+'</b>':r[1](DATA[k],k)}</td>`).join('')}</tr>`).join('')+'</tbody>';
 })();
 
 /* ---------- leitura ---------- */
 (function(){
-  const sc=S.dias.filter(d=>['14','15','16','17','18','19'].includes(d.d)).reduce((a,d)=>a+d.v,0);
-  const d1819=S.dias.filter(d=>['18','19'].includes(d.d)).reduce((a,d)=>a+d.v,0);
-  const fs=S.dias.filter(d=>d.w>=4).reduce((a,d)=>a+d.v,0);
-  const ofiP=S.ofi/(S.total-S.rec)*100;
+  const ofiP=N.ofi/(N.total-N.rec)*100, ofiO=O.ofi/(O.total-O.rec)*100;
+  const m1=N.q1/n1,m2=N.q2/n2;
+  const sem=(N.total-N.bigV)/N.n, semO=(O.total-O.bigV)/O.n;
+  const low=[...N.dias].sort((a,b)=>a.v-b.v)[0];
+  const top=[...N.dias].sort((a,b)=>b.v-a.v)[0];
+  const chg=(a,b)=>{const p=pct(a,b);return (p<0?'queda de ':'alta de ')+Math.abs(p).toFixed(0)+'%'};
+  const wk=(k)=>Math.round(N.wd[k]);
   const items=[
-   ['A Semana do Cliente funcionou',`De 14 a 19/09 entraram <b>${R(sc)}</b>, ${(sc/S.total*100).toFixed(0)}% do mês. Só os dias 18 e 19 somaram <b>${R(d1819)}</b>. O desafio agora é sustentar parte desse volume nos dias sem campanha.`],
-   ['Depois da campanha, o ritmo oscilou',`Os dias 22 a 30 renderam entre R$ 2 mil e R$ 23 mil, com 22, 23 e 29 abaixo de R$ 5 mil. A segunda quinzena fechou em ${R(S.q2)}, mas quase tudo veio antes do dia 20.`],
-   ['Sexta e sábado carregam o mês',`Sexta (${R(S.wd['Sex'])}) e sábado (${R(S.wd['Sáb'])}) somaram <b>${R(fs)}</b>, ${(fs/S.total*100).toFixed(0)}% do total. Quinta é o dia mais fraco: ${R(S.wd['Qui'])}. Terça e quarta continuam abaixo de R$ 10 mil.`],
-   ['Bike mais cara, oficina em alta',`O ticket da bike foi a <b>${R(S.ticket)}</b> (agosto: ${R(A.ticket)}). A oficina chegou a <b>${ofiP.toFixed(0)}%</b> das vendas novas, com ${S.serv} serviços de ${R(S.ticket_serv)} em média, a melhor linha do mês.`],
-   ['Acessório junto da bike segue baixo',`Só <b>${S.attach}%</b> das bikes tiveram acessório citado na mesma venda (julho: ${J.attach}%; agosto: ${A.attach}%). O Giro do Dado não aparece nas planilhas; sem um registro próprio, não dá para medir seu efeito.`],
-   ['Caixa mais limpo',`As saídas lançadas caíram para ${R(S.saidas)}, contra ${R(A.saidas)} em agosto, e os recebimentos de parcelas ficaram em ${R(S.rec)}.`]
+   ['Novembro entregou 53% da meta',`<b>${R(N.total)}</b>, ${(N.total/META*100).toFixed(0)}% da meta de ${R(META)} (faltaram ${R(META-N.total)}). Contra os R$ 450 mil do Kickoff de 05/11, seriam ${(N.total/450000*100).toFixed(0)}%. Sobre outubro: ${chg(N.total,O.total)} no faturamento e ${chg(N.media,O.media)} na média por dia (${R(N.media)} contra ${R(O.media)}). As saídas lançadas foram ${R(N.saidas)}.`],
+   ['A segunda quinzena puxou o mês',`Dias 1 a 15: ${R(N.q1)} em ${n1} dias (${R(m1)} por dia). Dias 16 a 30: ${R(N.q2)} em ${n2} dias (${R(m2)} por dia), ${chg(m2,m1)} no ritmo. Em outubro foi o contrário: a primeira quinzena rendeu ${R(O.q1/14)} por dia e a segunda ${R(O.q2/14)}.`],
+   ['Poucas vendas grandes, dia a dia mais forte',`<b>${N.bigN} lançamentos de R$ 8 mil ou mais somam ${R(N.bigV)}</b>, ${(N.bigV/N.total*100).toFixed(0)}% do mês (outubro: ${O.bigN}, ${(O.bigV/O.total*100).toFixed(0)}%). Sem eles, a média de novembro foi ${R(sem)} por dia, contra ${R(semO)} em outubro: o movimento do dia a dia cresceu ${((sem/semO-1)*100).toFixed(0)}%. O maior dia foi ${top.d}/11, com ${R(top.v)}.`],
+   ['Fim de mês forte',`De 26 a 30/11 foram ${fim.length} dias abertos, com ${R(fimV)}: ${(fimV/N.total*100).toFixed(0)}% do mês e média de ${R(fimV/fim.length)} por dia, ${((fimV/fim.length)/N.media*100-100).toFixed(0)}% acima da média de novembro. Nesse intervalo está a Black Friday (27/11, ${R(N.dias.find(d=>d.d==='27').v)}).`],
+   ['Sexta e sábado carregam, quarta pesa',`Sexta fez ${R(wk('Sex'))} de média e sábado ${R(wk('Sáb'))}. Quarta ficou em ${R(wk('Qua'))}, a mais fraca, como em outubro (${R(O.wd['Qua'])}). O pior dia foi ${low.d}/11 (${WDN[low.w].toLowerCase()}), com ${R(low.v)}.`],
+   ['Oficina ganhou peso; acessório segue baixo',`A oficina fez ${N.serv} serviços (${(N.serv/N.n).toFixed(1).replace('.',',')} por dia) a ${R(N.ticket_serv)} em média e responde por ${ofiP.toFixed(0)}% das vendas novas (outubro: ${ofiO.toFixed(0)}%). Só <b>${N.attach}%</b> das vendas de bike trazem acessório na mesma linha (outubro: ${O.attach}%); os acessórios somaram ${R(N.cats.ACESSORIO)}, ${(N.cats.ACESSORIO/N.total*100).toFixed(0)}% do faturamento.`]
   ];
   $('#read').innerHTML=items.map(i=>`<div class="card rv"><h3>${i[0]}</h3><p>${i[1]}</p></div>`).join('');
-  $('#note').innerHTML=`<b>Como ler.</b> Faturamento = total lançado nas planilhas diárias menos o caixa inicial, incluindo recebimentos de parcelas. Faltam as planilhas de 04/09 e 17/09 (dias úteis); se funcionaram, o mês real é maior que o exibido. Dias 07 (feriado) e domingos não têm planilha. Bike, oficina e acessório são classificados por palavras na descrição de cada linha; o acessório só conta quando está escrito na mesma linha da bike. Meta de R$ 420 mil usada em todos os meses. Maio vem do fechamento já publicado, sem detalhe diário.`;
+  $('#note').innerHTML=`<b>Como ler.</b> Faturamento = total lançado nas planilhas diárias menos o caixa inicial, incluindo recebimentos de parcelas (${R(N.rec)} em novembro). Novembro tem ${N.n} dias de planilha; domingos não têm, e 02/11 também não. Bike, oficina e acessório são classificados por palavras na descrição de cada linha; o acessório só conta quando está escrito na mesma linha da bike, e cada linha de bike conta como uma venda, mesmo quando o lançamento reúne mais de uma. Nas trocas de bike, o valor considerado é o lançado na planilha. Meta de novembro: R$ 500 mil (All Hands de 18/11); o Kickoff de 05/11 havia indicado R$ 450 mil. Julho a outubro usam R$ 420 mil. Maio vem do fechamento já publicado, sem detalhe diário.`;
 })();
 
 /* ---------- reveal ---------- */
